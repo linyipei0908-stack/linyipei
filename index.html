@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="linyipei 的雙語家教電子名片，包含教學科目、教學特色、經歷、成績與聯絡資訊。" />
+    <title>linyipei | Tutor Digital Card</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <header class="topbar" data-animate="slide-down">
+      <a class="brand" href="#home" aria-label="linyipei home">
+        <span class="brand-mark">LYP</span>
+        <span>linyipei</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" data-i18n="navAbout">關於</a>
+        <a href="#achievements" data-i18n="navAchievements">經歷</a>
+        <a href="#contact" data-i18n="navContact">聯絡</a>
+      </nav>
+      <div class="actions" aria-label="Page controls">
+        <button class="icon-button" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow" data-animate="fade-up">家教電子名片 / 數理生物升學陪跑</p>
+          <h1 data-animate="split">linyipei</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle" data-animate="fade-up">
+            專注國中數自、高中數學與生物，用引導式教學把觀念拆開，讓學生真的理解，而不是硬背。
+          </p>
+          <div class="hero-actions" data-animate="fade-up">
+            <a class="button primary" href="#contact" data-i18n="heroCta">預約討論</a>
+            <a class="button ghost" href="#achievements" data-i18n="heroAlt">查看經歷</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-animate="orbit">
+          <div class="photo-card ai-card" aria-label="AI generated abstract portrait for linyipei">
+            <svg class="ai-portrait" viewBox="0 0 640 720" role="img" aria-labelledby="aiPortraitTitle aiPortraitDesc">
+              <title id="aiPortraitTitle">AI generated abstract portrait</title>
+              <desc id="aiPortraitDesc">A non-photographic abstract tutor avatar with science and math visual elements.</desc>
+              <defs>
+                <linearGradient id="aiBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0b1020" />
+                  <stop offset=".45" stop-color="#1f6f8b" />
+                  <stop offset="1" stop-color="#e7c96b" />
+                </linearGradient>
+                <linearGradient id="aiFace" x1=".1" y1=".1" x2=".9" y2=".9">
+                  <stop offset="0" stop-color="#f6d9b8" />
+                  <stop offset=".48" stop-color="#b9e6ff" />
+                  <stop offset="1" stop-color="#9ee6c8" />
+                </linearGradient>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="8" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <rect width="640" height="720" rx="48" fill="url(#aiBg)" />
+              <circle cx="522" cy="128" r="112" fill="#ffffff" opacity=".1" />
+              <circle cx="118" cy="592" r="170" fill="#34d399" opacity=".12" />
+              <path d="M144 612c72-96 128-138 208-138 86 0 146 44 222 138v72H144z" fill="#07111f" opacity=".82" />
+              <path d="M258 206c-48 34-70 88-64 149 9 87 70 151 149 151 78 0 139-66 148-151 7-67-23-130-84-158-45-20-103-17-149 9z" fill="url(#aiFace)" />
+              <path d="M196 290c27-108 101-156 194-133 73 18 118 75 122 147-54-47-111-63-174-57-57 5-101 19-142 43z" fill="#08111f" />
+              <path d="M252 348c54-18 114-18 167 0" fill="none" stroke="#07111f" stroke-width="14" stroke-linecap="round" opacity=".62" />
+              <path d="M285 389c36 18 76 18 112 0" fill="none" stroke="#f8d66d" stroke-width="8" stroke-linecap="round" opacity=".95" />
+              <g filter="url(#softGlow)" opacity=".95">
+                <path d="M104 182h116M420 214h108M102 454h116M414 510h128" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
+                <path d="M126 215h72M448 248h48M126 488h66M444 544h76" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7" />
+                <circle cx="240" cy="182" r="9" fill="#7dd3fc" />
+                <circle cx="402" cy="214" r="9" fill="#f8d66d" />
+                <circle cx="396" cy="510" r="9" fill="#34d399" />
+                <path d="M158 116c46 32 92 32 138 0M438 596c-44-30-88-30-132 0" fill="none" stroke="#ffffff" stroke-width="4" opacity=".55" />
+                <path d="M118 346c34-44 76-44 110 0M428 372c34-44 76-44 110 0" fill="none" stroke="#34d399" stroke-width="4" opacity=".72" />
+                <text x="104" y="116" fill="#ffffff" opacity=".72" font-family="monospace" font-size="28">f(x)</text>
+                <text x="456" y="604" fill="#ffffff" opacity=".72" font-family="monospace" font-size="28">DNA</text>
+              </g>
+            </svg>
+            <div class="photo-overlay">
+              <span data-i18n="roleLabel">家教老師</span>
+              <strong>Math / Biology / Science</strong>
+            </div>
+          </div>
+          <div class="score-orbit orbit-one">模考 36+</div>
+          <div class="score-orbit orbit-two">英聽 A 級</div>
+          <div class="score-orbit orbit-three">980+ 教材</div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Teaching highlights">
+        <div class="ticker-track">
+          <span data-i18n="tickerOne">國中數自</span>
+          <span data-i18n="tickerTwo">高中數學生物</span>
+          <span data-i18n="tickerThree">生物競賽輔導</span>
+          <span data-i18n="tickerFour">醫學系面試練習</span>
+          <span data-i18n="tickerFive">引導式學習</span>
+          <span data-i18n="tickerSix">校內能力競賽</span>
+          <span data-i18n="tickerOneRepeat">國中數自</span>
+          <span data-i18n="tickerTwoRepeat">高中數學生物</span>
+        </div>
+      </section>
+
+      <section class="section intro" id="about">
+        <div class="section-kicker" data-i18n="aboutKicker">關於教學</div>
+        <h2 data-i18n="aboutTitle" data-animate="fade-up">把題目背後的邏輯講清楚，讓分數和信心一起長出來。</h2>
+        <p data-i18n="aboutBody" data-animate="fade-up">
+          取材自家教履歷的架構並全面匿名化，linyipei 擅長數學、自然、生物與競賽準備。課程會依學生程度拆成觀念、題型、錯題復盤與考前策略，並可私訊討論年級、科目、進度、目標、時間與地點。
+        </p>
+
+        <div class="stats-grid" data-animate="stagger">
+          <article class="stat-card">
+            <strong data-count="980">0</strong>
+            <span data-i18n="statOne">份教學內容整理</span>
+          </article>
+          <article class="stat-card">
+            <strong data-count="36">0</strong>
+            <span data-i18n="statTwo">會考成績</span>
+          </article>
+          <article class="stat-card">
+            <strong data-count="14">0</strong>
+            <span data-i18n="statThree">學測數A/數B/自然/社會</span>
+          </article>
+          <article class="stat-card">
+            <strong data-count="28">0</strong>
+            <span data-i18n="statFour">生奧複選排名</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section profile-grid">
+        <article class="info-panel" data-animate="fade-up">
+          <div class="section-kicker" data-i18n="subjectsKicker">教授科目</div>
+          <ul>
+            <li data-i18n="subjectOne">國中數學與自然</li>
+            <li data-i18n="subjectTwo">高中數學與生物</li>
+            <li data-i18n="subjectThree">生物競賽輔導</li>
+            <li data-i18n="subjectFour">醫學系面試練習</li>
+          </ul>
+        </article>
+        <article class="info-panel" data-animate="fade-up">
+          <div class="section-kicker" data-i18n="styleKicker">教學特色</div>
+          <ul>
+            <li data-i18n="styleOne">透過引導式學習，確保學生確實理解而非死背</li>
+            <li data-i18n="styleTwo">遇到問題時訓練理性分析與思考能力</li>
+            <li data-i18n="styleThree">依照目標建立週計畫、錯題清單與考前節奏</li>
+          </ul>
+        </article>
+        <article class="info-panel" data-animate="fade-up">
+          <div class="section-kicker" data-i18n="areaKicker">教授範圍</div>
+          <p data-i18n="areaBody">線上課優先，實體課可於都會區捷運沿線另議。</p>
+        </article>
+      </section>
+
+      <section class="section feature-band" id="achievements">
+        <div>
+          <div class="section-kicker" data-i18n="achievementKicker">經歷與事蹟</div>
+          <h2 data-i18n="achievementTitle" data-animate="fade-up">從校內能力競賽到奧林匹亞訓練，完整數理背景支援。</h2>
+        </div>
+
+        <div class="timeline" data-animate="stagger">
+          <article class="timeline-item">
+            <span>Education</span>
+            <h3 data-i18n="eduTitle">就學經歷</h3>
+            <p data-i18n="eduBody">星川國小卓越學習獎、晨岳國中學業優良獎、雲岫高中理科實驗班前段畢業。</p>
+          </article>
+          <article class="timeline-item">
+            <span>Biology</span>
+            <h3 data-i18n="bioTitle">生物競賽與科展</h3>
+            <p data-i18n="bioBody">青曜生物挑戰賽優等、生命科學奧林匹亞模擬選拔前段入選；星橋科展生命科學組佳作。</p>
+          </article>
+          <article class="timeline-item">
+            <span>Chemistry</span>
+            <h3 data-i18n="chemTitle">化學與跨科能力</h3>
+            <p data-i18n="chemBody">霧谷化學能力挑戰賽佳作、化學研習營入選；高中期間多次通過校內數理能力初選，涵蓋數物化生地科。</p>
+          </article>
+          <article class="timeline-item">
+            <span>Exam</span>
+            <h3 data-i18n="examTitle">大考成績</h3>
+            <p data-i18n="examBody">模擬會考 36+，主要科目維持頂標；大考模擬測驗數學與自然表現穩定，英文聽力達 A 級。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section showcase">
+        <div class="section-kicker" data-i18n="serviceKicker">課程設計</div>
+        <h2 data-i18n="serviceTitle" data-animate="fade-up">每堂課都有節奏：診斷、拆解、練習、回收。</h2>
+        <div class="skill-grid" data-animate="stagger">
+          <article class="skill-card">
+            <span>01</span>
+            <h3 data-i18n="serviceOneTitle">觀念補強</h3>
+            <p data-i18n="serviceOneBody">把公式、定義與實驗邏輯拆成學生能說得出來的語言。</p>
+          </article>
+          <article class="skill-card">
+            <span>02</span>
+            <h3 data-i18n="serviceTwoTitle">競賽陪跑</h3>
+            <p data-i18n="serviceTwoBody">針對生物競賽與能力競賽建立閱讀、解題與時間配置策略。</p>
+          </article>
+          <article class="skill-card">
+            <span>03</span>
+            <h3 data-i18n="serviceThreeTitle">升學面試</h3>
+            <p data-i18n="serviceThreeBody">以醫學系面試為主，協助整理研究題目、個人經驗與回答架構。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div>
+          <div class="section-kicker" data-i18n="contactKicker">聯絡方式</div>
+          <h2 data-i18n="contactTitle" data-animate="fade-up">可先私訊討論年級、科目、進度、目標、時間與地點。</h2>
+          <p data-i18n="contactBody" data-animate="fade-up">以下皆為匿名假資料，可再替換成正式公開資訊。</p>
+        </div>
+
+        <div class="contact-panel" data-animate="fade-up">
+          <a href="mailto:hello@lyp-tutor.example">hello@lyp-tutor.example</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram / @lyp.study.lab</a>
+          <a href="https://line.me/" target="_blank" rel="noreferrer">LINE / @lyp-tutor-demo</a>
+          <a href="#about" data-i18n="contactSubject">國中數自 / 高中數生化 / 生物競賽</a>
+          <a href="#about" data-i18n="contactArea">線上課優先 / 實體地點另議</a>
+          <a href="#achievements" data-i18n="contactPrep">醫學系面試練習與讀書規劃</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span data-i18n="footer">© 2026 linyipei. Tutor digital card with bilingual, themeable interactions.</span>
+    </footer>
+  </body>
+</html>
